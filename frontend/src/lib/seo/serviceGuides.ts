@@ -411,11 +411,11 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
     },
     "express-detail": {
         seoTitle: {
-            en: "Express Detail Miami: Quick Mobile Car Wash at Your Home",
-            es: "Lavado Express de Autos a Domicilio en Miami",
+            en: "Express Car Wash & Detail Miami: Mobile, at Your Home",
+            es: "Lavado Express de Carros a Domicilio en Miami",
         },
         metaDescription: {
-            en: "Express car detail in Miami-Dade at your home or office. A quick refresh in {duration}: what it covers, who it suits and what it can't do. From {price}.",
+            en: "Express car wash & detail at your home in Miami-Dade: hand wash, interior vacuum and wipe-down in {duration}. What it covers and who it suits. From {price}.",
             es: "Detallado express en Miami-Dade en tu casa u oficina. Un repaso rápido en {duration}: qué cubre, para quién es y qué no hace. Desde {price}.",
         },
         heroSub: {
@@ -700,8 +700,8 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
     },
     "ceramic-coating": {
         seoTitle: {
-            en: "Ceramic Coating Miami: Long-Term Paint Protection",
-            es: "Recubrimiento Cerámico en Miami: Protección de Pintura a Largo Plazo",
+            en: "Ceramic Coating & Paint Correction Miami | Doral Shop",
+            es: "Recubrimiento Cerámico para Carros en Miami | Taller en Doral",
         },
         metaDescription: {
             en: "Professional ceramic coating in Miami. Hydrophobic, UV-resistant protection and a deep gloss finish that lasts years. What it covers and what it can't do. From {price}.",
@@ -743,7 +743,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
             cannotTitle: { en: "What it doesn't do", es: "Lo que no hace" },
             cannot: [
                 { en: "Make paint scratch-proof — it's scratch-resistant, not immune", es: "No vuelve la pintura a prueba de rayones — es resistente, no inmune" },
-                { en: "Remove existing swirl marks or deep scratches (paint enhancement does that first)", es: "No quita marcas de remolino o rayones profundos existentes (el pulido de un paso hace eso primero)" },
+                { en: "Fix existing swirl marks by itself — that's why every ceramic coating includes paint correction first", es: "No quita por sí solo las marcas de remolino — por eso cada recubrimiento incluye corrección de pintura antes" },
                 { en: "Replace regular washing — the coating still needs care to last", es: "No reemplaza el lavado regular — el recubrimiento igual necesita cuidado para durar" },
             ],
         },
@@ -846,12 +846,12 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
     },
     "interior-detail": {
         seoTitle: {
-            en: "Interior Car Detailing & Cleaning Miami: Seats & Carpets",
+            en: "Interior Car Detailing & Cleaning in Miami | From {price}",
             es: "Limpieza de Carros por Dentro a Domicilio en Miami",
         },
         metaDescription: {
             en: "Interior car detailing in Miami-Dade at your home or office. What a deep interior clean covers, what it can't fix and how to keep it fresh. From {price}.",
-            es: "Detallado interior en Miami-Dade en tu casa u oficina. Qué cubre una limpieza profunda, qué no puede arreglar y cómo mantenerla. Desde {price}.",
+            es: "Limpieza y lavado interior de autos en Miami-Dade en tu casa u oficina. Qué cubre una limpieza profunda, qué no puede arreglar y cómo mantenerla. Desde {price}.",
         },
         heroSub: {
             en: "Your car's interior collects dust, crumbs, spills and odors every day. An interior detail cleans it in depth, so the inside feels fresh and comfortable again.",
@@ -1397,7 +1397,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
     "full-detail": {
         seoTitle: {
             en: "Full Detail Miami: Mobile Interior & Exterior Car Detailing",
-            es: "Lavado Completo de Carros a Domicilio en Miami",
+            es: "Lavado Completo y Detallado de Autos a Domicilio en Miami",
         },
         metaDescription: {
             en: "Full car detail in Miami-Dade at your home or office: a deep clean inside and out in one visit. What it covers, who it's for and what to expect. From {price}.",

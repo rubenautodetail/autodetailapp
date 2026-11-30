@@ -46,12 +46,14 @@ export function toDisplayName(name: string): string {
 const CUSTOMER_NAMES: Record<Locale, Record<string, string>> = {
     en: {
         "exterior-detail": "Exterior Hand Wash & Wax",
+        "express-detail": "Express Car Wash & Detail",
+        "interior-detail": "Interior Car Detailing",
     },
     es: {
-        "detallado-express": "Lavado Express",
-        "detallado-interior": "Limpieza Interior",
-        "detallado-exterior": "Lavado Exterior y Encerado",
-        "detallado-completo": "Lavado Completo",
+        "detallado-express": "Lavado Express de Carros",
+        "detallado-interior": "Limpieza Interior de Autos",
+        "detallado-exterior": "Lavado de Carros a Mano y Encerado",
+        "detallado-completo": "Lavado Completo y Detallado de Autos",
         "pulido-1-paso": "Pulido de Carros de 1 Paso",
         "restauracion-de-faros": "Pulido de Faros",
     },

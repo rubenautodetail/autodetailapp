@@ -55,7 +55,7 @@ export const mobileDetailingCostMiami: BlogPost = {
             ],
             rows: [
                 [
-                    { en: "[Express Detail](/en/services/express-detail)", es: "[Lavado Express](/es/services/detallado-express)" },
+                    { en: "[Express Car Wash & Detail](/en/services/express-detail)", es: "[Lavado Express de Carros](/es/services/detallado-express)" },
                     { en: "$70", es: "$70" },
                     { en: "A quick refresh: hand wash, interior vacuum and wipe-down (about 80 min)", es: "Una renovación rápida: lavado a mano, aspirado y limpieza interior (unos 80 min)" },
                 ],
@@ -65,7 +65,7 @@ export const mobileDetailingCostMiami: BlogPost = {
                     { en: "Yellow or foggy headlights", es: "Faros amarillos u opacos" },
                 ],
                 [
-                    { en: "[Interior Detail](/en/services/interior-detail)", es: "[Limpieza Interior](/es/services/detallado-interior)" },
+                    { en: "[Interior Car Detailing](/en/services/interior-detail)", es: "[Limpieza Interior de Autos](/es/services/detallado-interior)" },
                     { en: "$200", es: "$200" },
                     { en: "A deep clean of the whole cabin", es: "Una limpieza profunda de toda la cabina" },
                 ],
@@ -75,7 +75,7 @@ export const mobileDetailingCostMiami: BlogPost = {
                     { en: "Stains and odors in fabric seats, carpets, headliner and trunk", es: "Manchas y olores en asientos de tela, alfombras, techo y maletero" },
                 ],
                 [
-                    { en: "[Exterior Hand Wash & Wax](/en/services/exterior-detail)", es: "[Lavado Exterior y Encerado](/es/services/detallado-exterior)" },
+                    { en: "[Exterior Hand Wash & Wax](/en/services/exterior-detail)", es: "[Lavado de Carros a Mano y Encerado](/es/services/detallado-exterior)" },
                     { en: "$200", es: "$200" },
                     { en: "Water spots and dull paint", es: "Manchas de agua y pintura opaca" },
                 ],
@@ -85,12 +85,12 @@ export const mobileDetailingCostMiami: BlogPost = {
                     { en: "Swirl marks and dull paint (one-step polish)", es: "Marcas de remolino y pintura opaca (pulido de un paso)" },
                 ],
                 [
-                    { en: "[Full Detail](/en/services/full-detail)", es: "[Lavado Completo](/es/services/detallado-completo)" },
+                    { en: "[Full Detail](/en/services/full-detail)", es: "[Lavado Completo y Detallado de Autos](/es/services/detallado-completo)" },
                     { en: "$400", es: "$400" },
                     { en: "Inside and outside in one visit", es: "Por dentro y por fuera en una sola visita" },
                 ],
                 [
-                    { en: "[Ceramic Coating](/en/ceramic-coating/doral)", es: "[Recubrimiento Cerámico](/es/recubrimiento-ceramico/doral)" },
+                    { en: "[Ceramic Coating & Paint Correction](/en/ceramic-coating/doral)", es: "[Recubrimiento Cerámico para Carros](/es/recubrimiento-ceramico/doral)" },
                     { en: "$999", es: "$999" },
                     { en: "Years of paint protection, with paint correction included (Doral shop, about 24 h)", es: "Años de protección para la pintura, con corrección de pintura incluida (taller de Doral, unas 24 h)" },
                 ],
@@ -127,12 +127,12 @@ export const mobileDetailingCostMiami: BlogPost = {
             type: "list",
             items: [
                 {
-                    en: "Your car just needs to look clean again → **Express Detail**.",
-                    es: "Solo quieres que el carro vuelva a verse limpio → **Lavado Express**.",
+                    en: "Your car just needs to look clean again → **Express Car Wash & Detail**.",
+                    es: "Solo quieres que el carro vuelva a verse limpio → **Lavado Express de Carros**.",
                 },
                 {
-                    en: "The inside is what bothers you: dust, crumbs, sticky console → **Interior Detail**.",
-                    es: "Lo que te molesta es el interior: polvo, migajas, consola pegajosa → **Limpieza Interior**.",
+                    en: "The inside is what bothers you: dust, crumbs, sticky console → **Interior Car Detailing**.",
+                    es: "Lo que te molesta es el interior: polvo, migajas, consola pegajosa → **Limpieza Interior de Autos**.",
                 },
                 {
                     en: "Your fabric seats or carpets have stains or odors → **Car Interior Shampoo**.",
@@ -144,11 +144,11 @@ export const mobileDetailingCostMiami: BlogPost = {
                 },
                 {
                     en: "You want inside and outside done in one visit → **Full Detail**.",
-                    es: "Quieres el interior y el exterior en una sola visita → **Lavado Completo**.",
+                    es: "Quieres el interior y el exterior en una sola visita → **Lavado Completo y Detallado de Autos**.",
                 },
                 {
                     en: "You want long-term protection against the Miami sun → **Ceramic Coating**.",
-                    es: "Quieres protección duradera contra el sol de Miami → **Recubrimiento Cerámico**.",
+                    es: "Quieres protección duradera contra el sol de Miami → **Recubrimiento Cerámico para Carros**.",
                 },
             ],
         },

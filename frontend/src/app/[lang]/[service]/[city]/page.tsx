@@ -173,12 +173,16 @@ export default async function ServiceCityPage({
     const steps = es
         ? [
             { title: 'Reserva en línea', text: `Elige tu servicio y confirma tu dirección en ${neighborhood.name}.` },
-            { title: 'Llegamos a tu puerta', text: 'Nuestro equipo llega con todo el equipo necesario — tú no mueves nada.' },
+            service.id === 'ceramic-coating'
+                ? { title: 'Trae tu auto a Doral', text: 'Lo trabajamos en nuestro taller, en un ambiente controlado y sin polvo.' }
+                : { title: 'Llegamos a tu puerta', text: 'Nuestro equipo llega con todo el equipo necesario — tú no mueves nada.' },
             { title: 'Revisa y aprueba', text: 'Solo pagas cuando apruebas el trabajo terminado.' },
         ]
         : [
             { title: 'Book online', text: `Pick your service and confirm your address in ${neighborhood.name}.` },
-            { title: 'We come to your door', text: "Our team arrives fully equipped — you don't lift a finger." },
+            service.id === 'ceramic-coating'
+                ? { title: 'Bring your car to Doral', text: 'We work on it at our shop, in a controlled, dust-free space.' }
+                : { title: 'We come to your door', text: "Our team arrives fully equipped — you don't lift a finger." },
             { title: 'Review and approve', text: 'You only pay once you approve the finished job.' },
         ];
     const nearby = getNearbyNeighborhoods(neighborhood.slug, 5);
