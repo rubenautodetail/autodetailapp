@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { useState, useEffect, use, useRef } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { useBooking } from "@/contexts";
@@ -48,6 +48,8 @@ export default function SchedulePage({ params }: SchedulePageProps) {
   } = useBooking();
 
   const [currentMonth, setCurrentMonth] = useState(new Date());
+  // Para pasar al mes siguiente una sola vez si este mes ya no tiene días
+  const autoAdvancedRef = useRef(false);
   const [tempSelectedDate, setTempSelectedDate] = useState<Date | null>(selectedDate);
   const [tempSelectedWindow, setTempSelectedWindow] = useState<TimeWindowConfig | null>(null);
   const [availableDates, setAvailableDates] = useState<Set<string>>(new Set());
@@ -160,6 +162,16 @@ export default function SchedulePage({ params }: SchedulePageProps) {
         }
 
         setAvailableDates(dateSet);
+
+        // Fin de mes: si no queda ningún día disponible desde hoy en este mes, abrir el siguiente.
+        if (!autoAdvancedRef.current) {
+          autoAdvancedRef.current = true;
+          const todayStr = new Date().toLocaleDateString("en-CA"); // AAAA-MM-DD
+          const hasUpcoming = [...dateSet].some((d) => d >= todayStr);
+          if (!hasUpcoming) {
+            setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1));
+          }
+        }
         if (typeof data.windowDays === "number") setWindowDays(data.windowDays);
         if (typeof data.minLeadTimeHours === "number") setMinLeadHours(data.minLeadTimeHours);
       } catch (error) {
@@ -241,7 +253,7 @@ export default function SchedulePage({ params }: SchedulePageProps) {
   };
 
   const handleWindowSelect = (window: TimeWindowConfig) => {
-    if (!isTimeWindowAvailable(window)) return;
+    if (!tempSelectedDate || !isTimeWindowAvailable(window)) return;
     setTempSelectedWindow(window);
   };
 
@@ -386,8 +398,8 @@ export default function SchedulePage({ params }: SchedulePageProps) {
               </div>
             </Card>
 
-            {/* Time Windows */}
-            {tempSelectedDate && (
+            {/* Time Windows — siempre visibles; se activan al elegir una fecha */}
+            {(
               <Card className="p-8 animate-fade-in-up !bg-[#1A2142] !border-[#2C355E]">
                 <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-[#D0B078]/10 flex items-center justify-center">
@@ -399,6 +411,13 @@ export default function SchedulePage({ params }: SchedulePageProps) {
                     ? "Selecciona Horario"
                     : "Select Time"}
                 </h3>
+                {!tempSelectedDate && (
+                  <p className="-mt-3 mb-5 text-sm text-[#5E698F]">
+                    {locale === "es"
+                      ? "Primero elige una fecha en el calendario."
+                      : "First pick a date on the calendar."}
+                  </p>
+                )}
 
                 {isLoadingTimeWindows ? (
                   <div className="flex items-center justify-center py-8 gap-3">
@@ -411,7 +430,8 @@ export default function SchedulePage({ params }: SchedulePageProps) {
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
                   {timeWindows.map((window) => {
                     const isSelected = tempSelectedWindow?.slot === window.slot;
-                    const isAvailable = isTimeWindowAvailable(window);
+                    const noDate = !tempSelectedDate;
+                    const isAvailable = !noDate && isTimeWindowAvailable(window);
                     const label = locale === "es" ? window.labelEs : window.label;
 
                     return (
@@ -442,7 +462,9 @@ export default function SchedulePage({ params }: SchedulePageProps) {
                         <div className="text-center mt-1 mb-0.5">
                           <p className={`font-bold text-sm mb-0.5 transition-colors ${isSelected ? 'text-[#D0B078]' : 'text-white'}`}>{label}</p>
                           <p className={`text-xs flex justify-center items-center gap-1 opacity-80 ${!isAvailable ? 'text-[#5E698F]' : isSelected ? 'text-[#D0B078]' : 'text-[#5E698F] group-hover:text-green-400'}`}>
-                            {!isAvailable
+                            {noDate
+                              ? (locale === "es" ? "Elige fecha" : "Pick a date")
+                              : !isAvailable
                               ? (locale === "es" ? "Pasado" : "Passed")
                               : (locale === "es" ? "Disponible" : "Available")}
                           </p>

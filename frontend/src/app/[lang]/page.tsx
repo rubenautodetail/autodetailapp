@@ -198,7 +198,7 @@ export default async function LandingPage({
                     </div>
                 </div>
 
-                <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-2xl mx-auto text-center space-y-8 py-10">
+                <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-2xl mx-auto text-center space-y-4 sm:space-y-8 py-4 sm:py-10">
                     {/* Badge */}
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D0B078]/30 bg-[#D0B078]/5 text-[#D0B078] text-xs font-medium tracking-widest uppercase">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#D0B078] animate-pulse" />
@@ -207,7 +207,7 @@ export default async function LandingPage({
 
                     {/* Heading */}
                     <h1
-                        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]"
+                        className="text-[32px] sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]"
                         style={{ fontFamily: 'var(--font-display)' }}
                     >
                         {hero.heading.split(' ').map((word, i, arr) =>
@@ -220,13 +220,31 @@ export default async function LandingPage({
                     </h1>
 
                     {/* Subtitle */}
-                    <p className="text-lg text-white/75 font-light max-w-md mx-auto leading-relaxed">
+                    <p className="text-base sm:text-lg text-white/75 font-light max-w-md mx-auto leading-relaxed">
                         {hero.subheading}
                     </p>
 
                     {/* ZIP Checker */}
                     <div className="w-full max-w-lg mx-auto">
                         <ZipChecker dict={dict.zipChecker} lang={locale} />
+
+                        {/* WhatsApp + Llamar. La bolita flotante se esconde mientras esto se ve (id="hero-contact"). */}
+                        <div id="hero-contact" className="mt-3 flex gap-3">
+                            {waHref && (
+                                <a href={waHref}
+                                    className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-[15px] font-semibold text-white transition-transform active:scale-[0.98]">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.89S18.6 0 12.05 0z" /></svg>
+                                    <span className="sm:hidden">WhatsApp</span>
+                                    <span className="hidden sm:inline">{locale === 'es' ? 'Escríbenos por WhatsApp' : 'Message us on WhatsApp'}</span>
+                                </a>
+                            )}
+                            <a href="tel:+13059884449"
+                                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-white/60 bg-black/25 px-4 py-3 text-[15px] font-semibold text-white transition-transform active:scale-[0.98]">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px] fill-none stroke-current" strokeWidth="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z" /></svg>
+                                <span className="sm:hidden">{locale === 'es' ? 'Llamar' : 'Call'}</span>
+                                <span className="hidden sm:inline">{locale === 'es' ? 'Llamar 305-988-4449' : 'Call 305-988-4449'}</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -577,7 +595,7 @@ export default async function LandingPage({
                     </div>
                 </div>
             </footer>
-            <FloatingWhatsApp href={waHref} label={locale === 'es' ? 'Escríbenos por WhatsApp' : 'Message us on WhatsApp'} />
+            <FloatingWhatsApp href={waHref} label={locale === 'es' ? 'Escríbenos por WhatsApp' : 'Message us on WhatsApp'} hideWhileVisibleId="hero-contact" />
         </div >
     );
 }

@@ -98,6 +98,8 @@ export default function ServiceSelectionForm({
     // Shown when the customer tries to continue with only a body-style pick
     // (chosen just to preview pricing) instead of a real, fully-detailed vehicle.
     const [showVehicleDetailsModal, setShowVehicleDetailsModal] = useState(false);
+    // true cuando la ventana se abrió desde "Continuar a Ubicación"
+    const [continueAfterVehicle, setContinueAfterVehicle] = useState(false);
     const canSplitServices = bookingVehicles.length > 1;
     // The mode lives in the booking state, so the running estimate, the server
     // quote and the step guard all read the same answer.
@@ -336,6 +338,7 @@ export default function ServiceSelectionForm({
         // A body style alone (chosen just to preview pricing) isn't a real vehicle —
         // ask for make/model/year/color before leaving this step.
         if (bookingVehicles.length === 0 && selectedBodyStyle) {
+            setContinueAfterVehicle(true);
             setShowVehicleDetailsModal(true);
             return;
         }
@@ -347,8 +350,15 @@ export default function ServiceSelectionForm({
         if (!selectedBodyStyle) return;
         addBookingVehicle({ ...details, type: selectedBodyStyle });
         setShowVehicleDetailsModal(false);
-        // Stay on this step — the customer still needs to pick a service.
-        // "Continuar a Ubicación" (handleContinue) is what moves to the next step.
+        // Abierta desde "Continuar a Ubicación" con un servicio ya elegido → seguir a Ubicación.
+        if (continueAfterVehicle && selectedService) {
+            setContinueAfterVehicle(false);
+            nextStep();
+            router.push(`/${locale}/booking/location`);
+            return;
+        }
+        setContinueAfterVehicle(false);
+        // Abierta desde "Agrega tu auto" → quedarse en este paso.
     };
 
     const handleBack = () => {
@@ -857,7 +867,7 @@ export default function ServiceSelectionForm({
             {selectedBodyStyle && (
                 <VehicleDetailsModal
                     isOpen={showVehicleDetailsModal}
-                    onClose={() => setShowVehicleDetailsModal(false)}
+                    onClose={() => { setShowVehicleDetailsModal(false); setContinueAfterVehicle(false); }}
                     onConfirm={handleVehicleDetailsConfirm}
                     bodyStyle={selectedBodyStyle}
                     locale={locale}
