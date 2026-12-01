@@ -234,8 +234,7 @@ export default async function LandingPage({
                                 <a href={waHref}
                                     className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-[15px] font-semibold text-white transition-transform active:scale-[0.98]">
                                     <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.89S18.6 0 12.05 0z" /></svg>
-                                    <span className="sm:hidden">WhatsApp</span>
-                                    <span className="hidden sm:inline">{locale === 'es' ? 'Escríbenos por WhatsApp' : 'Message us on WhatsApp'}</span>
+                                    <span>WhatsApp</span>
                                 </a>
                             )}
                             <a href="tel:+13059884449"
