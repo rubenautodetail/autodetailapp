@@ -29,8 +29,8 @@ export const carMildewSmell: BlogPost = {
         es: "Olor a humedad en el carro: por qué pasa y cómo quitarlo",
     },
     seoTitle: {
-        en: "Car Smells Like Mildew? How to Get Rid of the Smell",
-        es: "Cómo Quitar el Olor a Humedad del Carro: Guía",
+        en: "How to Get Mildew Smell Out of Your Car (After Rain)",
+        es: "Cómo Quitar el Olor a Humedad del Carro Después de la Lluvia",
     },
     description: {
         en: "Why your car smells like mildew after rain, how to get rid of the musty smell and mold in car carpet, the mistake that makes it worse, and when to call a pro.",
