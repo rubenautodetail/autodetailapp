@@ -88,6 +88,7 @@ function mapBookingData(rawBooking: any, contractor?: any): BookingEmailData {
             model: rawBooking.vehicle_model,
             year: rawBooking.vehicle_year,
             color: rawBooking.vehicle_color,
+            bodyStyle: rawBooking.vehicle_body_style || rawBooking.vehicle_type || undefined,
         },
         paymentIntentId: rawBooking.payment_intent_id,
         notes: rawBooking.completion_notes || undefined,

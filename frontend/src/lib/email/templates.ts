@@ -119,6 +119,7 @@ export interface BookingEmailData {
     model?: string;
     year?: string;
     color?: string;
+    bodyStyle?: string;
   };
   contractor?: {
     firstName: string;
@@ -220,8 +221,17 @@ export function prettyServiceName(name: string): string {
   return n.toLowerCase().replace(/(^|[\s-])([a-z])/g, (_m, sep: string, ch: string) => sep + ch.toUpperCase());
 }
 
+/** "large_suv" -> "Large SUV". Same names the technician dashboard shows. */
+function vehicleStyleLabel(raw?: string): string {
+  const key = (raw ?? '').trim().toLowerCase();
+  if (!key) return '';
+  const names: Record<string, string> = { sedan: 'Sedan', suv: 'SUV', large_suv: 'Large SUV', pickup: 'Truck', truck: 'Truck', minivan: 'Minivan' };
+  return names[key] ?? key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function newJobContractorTemplate(booking: BookingEmailData): string {
   const { service, location } = booking;
+  const vehicleStyle = vehicleStyleLabel(booking.vehicle?.bodyStyle);
   const row = (label: string, value: string, last = false) =>
     `<tr>
         <td style="padding:12px 0;${last ? '' : 'border-bottom:1px solid #a7f3d0;'}width:34%;font-size:16px;font-weight:700;color:#047857;">${label}</td>
@@ -232,6 +242,7 @@ export function newJobContractorTemplate(booking: BookingEmailData): string {
     <div style="background:#f0fdf4;border:2px solid #10b981;padding:8px 20px;margin:20px 0;border-radius:8px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
         ${row('Service', prettyServiceName(service.name))}
+        ${vehicleStyle ? row('Vehicle type', vehicleStyle) : ''}
         ${row('Date', fmtDate(booking.scheduledDate))}
         ${row('Time', fmtTime(booking.scheduledTime))}
         ${row('Area', [location.city, location.zipCode].filter(Boolean).join(', '), true)}
