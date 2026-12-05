@@ -25,6 +25,7 @@ function mapCatalogAddOn(a: CatalogAddOn): AddOn {
     name: a.name,  // Already localized from catalog
     description: a.description,  // Already localized from catalog
     price: a.price,
+    duration: a.durationMinutes,
   };
 }
 

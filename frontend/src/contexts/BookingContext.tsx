@@ -123,6 +123,8 @@ export interface AddOn {
   name: string;
   price: number;
   description?: string;
+  /** Minutes the extra adds to the visit (from the catalog). */
+  duration?: number;
 }
 
 
